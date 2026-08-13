@@ -1,0 +1,58 @@
+# Minimal i3status-rust config
+# Tuned for low CPU/RAM (Intel Celeron N3350, 4GB DDR3)
+# Place at: ~/.config/i3status-rust/config.toml
+
+[theme]
+theme = "slick"
+
+
+
+[icons]
+icons = "none"
+
+# --- Blocks ---
+
+# CPU usage — long interval to avoid constant polling
+[[block]]
+block = "cpu"
+interval = 5
+format = " CPU $utilization "
+
+# Memory — 10s interval is plenty
+[[block]]
+block = "memory"
+interval = 10
+format = " MEM $mem_used_percents "
+format_alt = " MEM $mem_used/$mem_total "
+
+# Battery (remove this block if on a desktop)
+[[block]]
+block = "battery"
+interval = 30
+format = " BAT $percentage $time "
+missing_format = ""
+
+[[block]]
+block = "sound"
+driver = "auto"  # Automatically picks PulseAudio or ALSA
+max_vol = 100
+format = " $icon {$volume} "  # Display icon and volume
+[[block.click]]
+button = "left"
+action = "toggle_mute"  # Mute/unmute with a left-click
+[[block.click]]
+button = "right"
+action = "execute"  # Open your mixer with a right-click
+cmd = "pavucontrol"  # Or 'alsamixer' if you prefer
+[[block.click]]
+button = "up"
+action = "volume_up"  # Scroll wheel up to increase volume
+[[block.click]]
+button = "down"
+action = "volume_down"  # Scroll wheel down to decrease volume
+
+# Date and time
+[[block]]
+block = "time"
+interval = 60
+format = " $timestamp.datetime(f:'%a %d %b  %I:%M') "
